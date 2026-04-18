@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700;900&display=swap');
+
+body {
+    font-family: 'Oswald', sans-serif;
+    color: #000;
+}
+
+h1, h2, h3, .nav-link, button {
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.product-card-border {
+    border: 3px solid black;
+}

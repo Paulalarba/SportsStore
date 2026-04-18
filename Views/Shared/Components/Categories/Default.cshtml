@@ -1,0 +1,9 @@
+﻿@model List<SportsStore.Models.Entities.Category>
+
+@foreach (var cat in Model)
+{
+    <a class="hover:text-gray-600 transition-colors @(ViewBag.CurrentCategoryId == cat.Id ? "text-black underline decoration-2 underline-offset-4" : "text-gray-500")"
+           asp-controller="Home" asp-action="Index" asp-route-categoryId="@cat.Id">
+        @cat.Name
+    </a>
+}

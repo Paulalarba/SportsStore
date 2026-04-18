@@ -1,0 +1,64 @@
+﻿@model SportsStore.Models.ViewModels.CartSummaryViewModel
+
+<div class="relative group">
+    <!-- The Trigger (Icon) -->
+    <a asp-controller="Cart" asp-action="Index" class="relative flex items-center gap-1 font-bold text-sm hover:text-gray-600 transition-colors">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        @if (Model.Count > 0)
+        {
+            <span class="absolute -top-2 -right-2 bg-black text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center">
+                @Model.Count
+            </span>
+        }
+    </a>
+
+    <!-- The Dropdown Widget -->
+    <div class="absolute right-0 mt-2 w-80 bg-white border border-gray-200 shadow-xl rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+        <div class="p-4 border-b border-gray-100 flex justify-between items-center">
+            <span class="font-black uppercase text-sm">Your Bag</span>
+            <a asp-controller="Cart" asp-action="Index" class="text-xs underline font-bold">View All</a>
+        </div>
+
+        <div class="max-h-64 overflow-y-auto p-4 space-y-4">
+            @if (Model.Items != null && Model.Items.Count > 0)
+            {
+                @foreach (var item in Model.Items)
+                {
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-gray-100 rounded overflow-hidden flex-shrink-0">
+                            <img src="@Url.Content(item.ImageUrl)" class="w-full h-full object-cover" />
+                        </div>
+                        <div class="flex-grow">
+                            <p class="text-xs font-bold uppercase truncate w-32">@item.ProductName</p>
+                            <p class="text-[10px] text-gray-500">Qty: @item.Quantity</p>
+                        </div>
+                        <span class="text-xs font-bold">@((item.Price * item.Quantity).ToString("C"))</span>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center py-6">
+                    <p class="text-sm text-gray-500">Your bag is empty</p>
+                </div>
+            }
+        </div>
+
+        @if (Model.Count > 0)
+        {
+            <div class="p-4 bg-gray-50 rounded-b-lg border-t border-gray-200">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-xs font-bold uppercase">Total</span>
+                    <span class="text-sm font-black">@Model.Total.ToString("C")</span>
+                </div>
+                <a asp-controller="Checkout" asp-action="Index"
+                       class="block w-full bg-black text-white text-center py-2 text-xs font-bold uppercase hover:bg-gray-800 transition-colors">
+                    Checkout Now
+                </a>
+            </div>
+        }
+    </div>
+</div>

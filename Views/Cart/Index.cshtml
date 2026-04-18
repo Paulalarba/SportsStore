@@ -1,0 +1,83 @@
+﻿@model SportsStore.Models.ViewModels.CartViewModel
+@{
+    ViewData["Title"] = "Shopping Bag";
+}
+
+<main class="py-12 max-w-[1280px] mx-auto px-10">
+    <h2 class="text-3xl font-black mb-10 uppercase tracking-tight">Shopping Cart Overview</h2>
+
+    @if (Model.Items != null && Model.Items.Count > 0)
+    {
+        <div class="flex flex-col lg:flex-row gap-8 items-start">
+            <!-- Cart Items Section -->
+            <section class="flex-grow w-full border border-black rounded-xl overflow-hidden p-6">
+                @foreach (var item in Model.Items)
+                {
+                    <div class="flex items-center py-8">
+                        <div class="w-24 h-24 bg-gray-100 rounded-lg flex-shrink-0 flex items-center justify-center p-2">
+                            <img alt="@item.ProductName" class="max-w-full max-h-full object-contain" src="@Url.Content(item.ImageUrl)" />
+                        </div>
+                        <div class="flex-grow ml-6">
+                            <h3 class="font-bold text-lg uppercase">@item.ProductName</h3>
+                            <p class="text-gray-600 text-sm mt-1">Quantity: @item.Quantity</p>
+                        </div>
+                        <div class="flex items-center space-x-12">
+                            <form asp-action="UpdateQuantity" method="post" class="flex items-center border border-gray-400 rounded-lg h-10">
+                                <input type="hidden" name="productId" value="@item.ProductId" />
+                                <button name="quantity" value="@(item.Quantity - 1)" class="px-3 hover:bg-gray-100 h-full rounded-l-lg border-r border-gray-400">-</button>
+                                <span class="px-5 font-bold">@item.Quantity</span>
+                                <button name="quantity" value="@(item.Quantity + 1)" class="px-3 hover:bg-gray-100 h-full rounded-r-lg border-l border-gray-400">+</button>
+                            </form>
+                            <span class="font-bold text-lg w-20 text-right">@((item.Price * item.Quantity).ToString("C"))</span>
+                            
+                            <form asp-action="Remove" method="post">
+                                <input type="hidden" name="productId" value="@item.ProductId" />
+                                <button class="text-gray-500 hover:text-black bg-gray-100 rounded-full w-6 h-6 flex items-center justify-center">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    @if (!item.Equals(Model.Items.Last()))
+                    {
+                        <hr class="border-gray-200" />
+                    }
+                }
+            </section>
+
+            <!-- Order Summary Section -->
+            <aside class="w-full lg:w-[400px] border border-black rounded-xl p-8 bg-white">
+                <h3 class="text-2xl font-bold mb-8 uppercase">Order Summary</h3>
+                <div class="space-y-4 mb-6">
+                    <div class="flex justify-between items-center text-lg">
+                        <span>Subtotal:</span>
+                        <span class="font-bold">@Model.Subtotal.ToString("C")</span>
+                    </div>
+                    <div class="flex justify-between items-center text-lg">
+                        <span>Shipping:</span>
+                        <span class="font-bold">@Model.Shipping.ToString("C")</span>
+                    </div>
+                    <div class="flex justify-between items-center text-lg">
+                        <span>Tax:</span>
+                        <span class="font-bold">@Model.Tax.ToString("C")</span>
+                    </div>
+                </div>
+                <hr class="border-gray-300 my-6" />
+                <div class="flex justify-between items-center mb-8">
+                    <span class="text-xl font-bold uppercase">Total:</span>
+                    <span class="text-2xl font-black">@Model.GrandTotal.ToString("C")</span>
+                </div>
+                <a asp-controller="Checkout" asp-action="Index" class="block w-full bg-black text-white font-bold py-4 rounded-lg text-center uppercase tracking-widest hover:bg-gray-900 transition-colors mb-6 text-lg">
+                    CHECKOUT
+                </a>
+            </aside>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-20">
+            <p class="text-xl font-bold text-gray-500 uppercase">Your bag is empty.</p>
+            <a asp-action="Index" asp-controller="Home" class="text-black underline font-bold">Start Shopping</a>
+        </div>
+    }
+</main>

@@ -1,0 +1,87 @@
+﻿@model SportsStore.Models.Entities.Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<main class="max-w-[1440px] mx-auto px-6 py-8">
+    <div class="flex flex-col lg:flex-row gap-12">
+        <!-- Left Column - Gallery -->
+        <section class="lg:w-[65%] w-full">
+            <div class="grid grid-cols-12 gap-3">
+                <!-- Main Image -->
+                <div class="col-span-8 bg-[#f5f5f5] rounded-lg aspect-[4/3] relative overflow-hidden flex items-center justify-center">
+                    <img alt="@Model.Name" class="object-contain w-full h-full p-8" src="@Url.Content(Model.ImageUrl)" />
+                </div>
+                <!-- Side Images (Simulated since we have 1 main image per product) -->
+                <div class="col-span-4 bg-[#f5f5f5] rounded-lg aspect-[3/4] overflow-hidden flex items-center justify-center">
+                    <img alt="View 2" class="object-contain w-full h-full p-8 opacity-80" src="@Url.Content(Model.ImageUrl)" />
+                </div>
+                <div class="col-span-4 bg-[#f5f5f5] rounded-lg aspect-square overflow-hidden flex items-center justify-center">
+                    <img alt="View 3" class="object-contain w-full h-full p-4 opacity-80" src="@Url.Content(Model.ImageUrl)" />
+                </div>
+                <div class="col-span-4 bg-[#f5f5f5] rounded-lg aspect-square overflow-hidden flex items-center justify-center">
+                    <img alt="View 4" class="object-contain w-full h-full p-4 opacity-80" src="@Url.Content(Model.ImageUrl)" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Column - Details -->
+        <section class="lg:w-[35%] w-full">
+            <div class="flex flex-col space-y-6">
+                <header>
+                    <h1 class="text-4xl leading-tight mb-2 uppercase font-black">@Model.Name</h1>
+                    <p class="text-xl font-bold">@Model.Price.ToString("C")</p>
+                </header>
+
+                <!-- Size Selection -->
+                <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase">Select Size</h3>
+                    <div class="grid grid-cols-5 gap-2">
+                        @foreach (var size in new[] { "7", "7.5", "8", "8.5", "9", "9.5", "10", "10.5", "11", "11.5", "12", "12.5", "13" })
+                        {
+                            <button class="border border-gray-200 py-3 text-sm hover:border-black transition-colors">@size</button>
+                        }
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex flex-col gap-3">
+                    <!-- ADD TO CART -->
+                    <form asp-controller="Cart" asp-action="Add" method="post">
+                        <input type="hidden" name="productId" value="@Model.Id" />
+                        <input type="hidden" name="quantity" value="1" />
+                        <button type="submit" class="w-full bg-black text-white py-4 font-bold text-sm uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
+                            Add To Bag
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        </button>
+                    </form>
+
+                    <!-- QUICK CHECKOUT -->
+                    <!-- BUY IT NOW BUTTON -->
+                    <form asp-controller="Cart" asp-action="Add" method="post">
+                        <!-- Pass the product and quantity -->
+                        <input type="hidden" name="productId" value="@Model.Id" />
+                        <input type="hidden" name="quantity" value="1" />
+    
+                        <!-- Tell the controller to redirect to Checkout after adding -->
+                        <input type="hidden" name="returnUrl" value="/Checkout/Index" />
+    
+                        <button type="submit"
+                                class="w-full bg-white text-black border-2 border-black py-4 font-bold text-sm uppercase tracking-widest text-center hover:bg-gray-100 transition-colors">
+                            Buy It Now
+                        </button>
+                    </form>
+
+                </div>
+
+                <!-- Description -->
+                <div class="pt-4 border-t border-gray-100">
+                    <h3 class="font-bold text-sm mb-2 uppercase">Description</h3>
+                    <p class="text-sm leading-relaxed text-gray-700">
+                        @Model.Description
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>

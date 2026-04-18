@@ -1,0 +1,199 @@
+﻿@inject SportsStore.Services.ICartService CartSvc
+@model SportsStore.Models.ViewModels.CheckoutViewModel
+@{
+    ViewData["Title"] = "Checkout";
+    
+    // Data preparation for the Order Summary sidebar
+    var cartItems = CartSvc.GetCart();
+    decimal subtotal = CartSvc.GetTotal();
+    decimal shipping = 10.00m;
+    decimal tax = subtotal * 0.07m;
+    decimal grandTotal = subtotal + shipping + tax;
+}
+
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'adidas': ['Oswald', 'sans-serif'],
+            'sans': ['Archivo Narrow', 'sans-serif'],
+          },
+          colors: {
+            'adidas-red': '#C8102E',
+          }
+        }
+      }
+    }
+</script>
+
+<style>
+    .title-condensed {
+        font-family: 'Oswald', sans-serif;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+    }
+
+    .error-text {
+        color: #C8102E;
+        font-size: 0.75rem;
+        margin-top: 0.25rem;
+        font-family: 'Archivo Narrow', sans-serif;
+    }
+</style>
+
+<main class="max-w-[1200px] mx-auto px-6 py-12 md:px-12 lg:px-24">
+    <!-- Header Section -->
+    <header class="mb-8">
+        <h1 class="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-8 title-condensed">CHECKOUT</h1>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+        <!-- LEFT COLUMN: Shipping & Payment Form -->
+        <section class="lg:col-span-8">
+            <h2 class="text-xl title-condensed font-bold mb-6">SHIPPING & PAYMENT</h2>
+            
+            <form asp-action="Confirm" method="post" class="space-y-6">
+                <!-- Shipping Information -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <input asp-for="FirstName"
+                               class="w-full border-2 rounded-lg p-3 @(ViewData.ModelState["FirstName"]?.Errors.Count > 0 ? "border-adidas-red" : "border-gray-300")"
+                               placeholder="First Name" />
+                        <span asp-validation-for="FirstName" class="error-text"></span>
+                    </div>
+                    <div>
+                        <input asp-for="LastName"
+                               class="w-full border-2 rounded-lg p-3 @(ViewData.ModelState["LastName"]?.Errors.Count > 0 ? "border-adidas-red" : "border-gray-300")"
+                               placeholder="Last Name" />
+                        <span asp-validation-for="LastName" class="error-text"></span>
+                    </div>
+                </div>
+
+                <div>
+                    <input asp-for="AddressLine1"
+                           class="w-full border-2 rounded-lg p-3 @(ViewData.ModelState["AddressLine1"]?.Errors.Count > 0 ? "border-adidas-red" : "border-gray-300")"
+                           placeholder="Address Line 1" />
+                    <span asp-validation-for="AddressLine1" class="error-text"></span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <input asp-for="City"
+                               class="w-full border-2 rounded-lg p-3 @(ViewData.ModelState["City"]?.Errors.Count > 0 ? "border-adidas-red" : "border-gray-300")"
+                               placeholder="City" />
+                        <span asp-validation-for="City" class="error-text"></span>
+                    </div>
+                    <div>
+                        <input asp-for="State"
+                               class="w-full border-2 rounded-lg p-3 @(ViewData.ModelState["State"]?.Errors.Count > 0 ? "border-adidas-red" : "border-gray-300")"
+                               placeholder="State/Province" />
+                        <span asp-validation-for="State" class="error-text"></span>
+                    </div>
+                    <div>
+                        <input asp-for="ZipCode"
+                               class="w-full border-2 rounded-lg p-3 @(ViewData.ModelState["ZipCode"]?.Errors.Count > 0 ? "border-adidas-red" : "border-gray-300")"
+                               placeholder="ZIP/Postal Code" />
+                        <span asp-validation-for="ZipCode" class="error-text"></span>
+                    </div>
+                </div>
+
+                <div class="max-w-xs">
+                    <input asp-for="Email"
+                           class="w-full border-2 rounded-lg p-3 @(ViewData.ModelState["Email"]?.Errors.Count > 0 ? "border-adidas-red" : "border-gray-300")"
+                           placeholder="Email Address" />
+                    <span asp-validation-for="Email" class="error-text"></span>
+                </div>
+
+                <hr class="border-gray-200 my-8" />
+
+                <!-- Payment Information -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <div class="md:col-span-6">
+                        <input asp-for="CreditCard"
+                               class="w-full border-2 rounded-lg p-3 @(ViewData.ModelState["CreditCard"]?.Errors.Count > 0 ? "border-adidas-red" : "border-gray-300")"
+                               placeholder="Card Number" />
+                        <span asp-validation-for="CreditCard" class="error-text"></span>
+                    </div>
+                    <div class="md:col-span-3">
+                        <input asp-for="ExpiryDate"
+                               class="w-full border-2 rounded-lg p-3 @(ViewData.ModelState["ExpiryDate"]?.Errors.Count > 0 ? "border-adidas-red" : "border-gray-300")"
+                               placeholder="MM/YY" />
+                        <span asp-validation-for="ExpiryDate" class="error-text"></span>
+                    </div>
+                    <div class="md:col-span-3">
+                        <input asp-for="CVV"
+                               class="w-full border-2 rounded-lg p-3 @(ViewData.ModelState["CVV"]?.Errors.Count > 0 ? "border-adidas-red" : "border-gray-300")"
+                               placeholder="CVV" />
+                        <span asp-validation-for="CVV" class="error-text"></span>
+                    </div>
+                </div>
+
+                <div>
+                    <input asp-for="CardName"
+                           class="w-full border-2 rounded-lg p-3 @(ViewData.ModelState["CardName"]?.Errors.Count > 0 ? "border-adidas-red" : "border-gray-300")"
+                           placeholder="Name on Card" />
+                    <span asp-validation-for="CardName" class="error-text"></span>
+                </div>
+
+                <div class="pt-6">
+                    <button type="submit" class="w-full bg-black text-white font-bold py-4 text-lg title-condensed tracking-widest hover:bg-gray-800 transition-colors">
+                        COMPLETE ORDER
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- RIGHT COLUMN: Order Summary Sidebar -->
+        <aside class="lg:col-span-4">
+            <h2 class="text-xl title-condensed font-bold mb-6">ORDER SUMMARY</h2>
+            
+            <div class="space-y-6 mb-8">
+                @foreach (var item in cartItems)
+                {
+                    <div class="flex gap-4">
+                        <div class="w-24 h-24 bg-gray-100 flex-shrink-0 overflow-hidden rounded-lg">
+                            <img alt="@item.ProductName" class="w-full h-full object-cover" src="@Url.Content(item.ImageUrl)" />
+                        </div>
+                        <div class="flex-grow text-sm flex flex-col">
+                            <div class="flex justify-between font-bold text-black mb-1">
+                                <span class="line-clamp-1">@item.ProductName</span>
+                                <span>@item.Price.ToString("C")</span>
+                            </div>
+                            <div class="text-gray-600">
+                                <p>Quantity: @item.Quantity</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Totals Calculation -->
+            <div class="border-t border-gray-300 pt-4 space-y-2 text-sm text-black">
+                <div class="flex justify-between">
+                    <span>Subtotal:</span>
+                    <span>@subtotal.ToString("C")</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>Shipping:</span>
+                    <span>@shipping.ToString("C")</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>Tax:</span>
+                    <span>@tax.ToString("C")</span>
+                </div>
+                <div class="flex justify-between items-baseline pt-4">
+                    <span class="text-2xl font-black tracking-tighter uppercase title-condensed">TOTAL:</span>
+                    <span class="text-4xl font-black tracking-tighter title-condensed">@grandTotal.ToString("C")</span>
+                </div>
+            </div>
+
+            <!-- EDIT CART LINK -->
+            <div class="mt-6">
+                <a asp-controller="Cart" asp-action="Index" class="text-sm font-semibold underline hover:no-underline transition-colors">
+                    Edit Cart
+                </a>
+            </div>
+        </aside>
+    </div>
+</main>

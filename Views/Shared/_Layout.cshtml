@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>@ViewData["Title"] | Athletica</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+</head>
+<body class="bg-white antialiased">
+
+    <header class="w-full bg-white border-b border-gray-100 sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between relative">
+            <div class="flex-shrink-0">
+                <a class="text-3xl font-black tracking-tighter" asp-controller="Home" asp-action="Index">ATHLETICA</a>
+            </div>
+        
+            <div class="hidden md:flex space-x-8 font-bold text-sm absolute left-1/2 -translate-x-1/2">
+                <!-- All Products / New Arrivals Link -->
+                <a class="hover:text-gray-600 transition-colors @(ViewBag.CurrentCategoryId == 0 ? "text-black underline decoration-2 underline-offset-4" : "text-gray-500")"
+                   asp-controller="Home" asp-action="Index" asp-route-categoryId="0">New Arrivals</a>
+            
+                @await Component.InvokeAsync("Categories")
+
+            </div>
+
+            <div class="flex items-center space-x-5">
+                <!-- Search Icon -->
+                <button class="p-1">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </button>
+
+                <!-- THE CART SUMMARY WIDGET -->
+                @await Component.InvokeAsync("CartSummary")
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="w-full border-t border-gray-300 mt-12 py-8 bg-white">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
+            <div class="flex space-x-6 text-sm font-bold mb-4 md:mb-0">
+                <a class="hover:underline" href="#">About Us</a>
+                <a class="hover:underline" href="#">Contact</a>
+                <a class="hover:underline" href="#">Shipping</a>
+            </div>
+            <div class="flex space-x-4">
+                <!-- Social Icons preserved from Stitch AI -->
+                <a href="#" class="w-5 h-5 fill-current"><svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.323-1.325z"></path></svg></a>
+                <!-- Other icons... -->
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
